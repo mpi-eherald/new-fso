@@ -1,0 +1,60 @@
+function totalShipments(shipmentsArray, shipmentsField) { 
+  let totalShipments = 0
+
+  shipmentsArray.map(shipment => totalShipments += shipment[shipmentsField])
+
+  return Math.round(totalShipments).toLocaleString()
+} 
+
+function addShipmentDateInfo(shipmentsArray) {
+  const shipmentsPerWeek = shipmentsArray.reduce((shipmentsPerWeek, currentShipment) => {
+    const weekKey = currentShipment.shipWeek
+
+    if (!shipmentsPerWeek[weekKey]) {
+      shipmentsPerWeek[weekKey] = { shipments: 0, totalWeight: 0 }
+    }
+
+    shipmentsPerWeek[weekKey] = {
+      shipments: (shipmentsPerWeek[weekKey].shipments || 0) + 1,
+      totalWeight: shipmentsPerWeek[weekKey].totalWeight + currentShipment.weightOfParts
+    }
+
+    return shipmentsPerWeek
+  }, {})
+
+  const sortedShipments = Object.entries(shipmentsPerWeek).sort(
+    ([weekA], [weekB]) => weekA - weekB
+  )
+
+  return sortedShipments
+}
+
+function shipmentTotalData(shipmentsArray) {
+  const shipmentTotals = shipmentsArray.reduce(
+    (shipmentTotals, shipment) => {
+      const { shipQuarter, shipMonth, shipWeek, weightOfParts = 0 } = shipment
+
+      const updateGroup = (groupKey, key) => {
+        if (!key) return
+        if (!shipmentTotals[groupKey][key]) {
+          shipmentTotals[groupKey][key] = { totalShipments: 0, totalWeight: 0 }
+        }
+        shipmentTotals[groupKey][key].totalShipments += 1
+        shipmentTotals[groupKey][key].totalWeight += weightOfParts
+      }
+
+      updateGroup('byQuarter', shipQuarter)
+      updateGroup('byMonth', shipMonth)
+      updateGroup('byWeek', shipWeek)
+
+      return shipmentTotals
+    }, 
+    { byQuarter: {}, byMonth: {}, byWeek: {} }
+  )
+}
+
+export {
+  totalShipments,
+  addShipmentDateInfo,
+  shipmentTotalData
+}
