@@ -1,3 +1,7 @@
+import dayjs from 'dayjs'
+import isoWeek from 'dayjs/plugin/isoWeek'
+dayjs.extend(isoWeek)
+
 function totalShipments(shipmentsArray, shipmentsField) { 
   let totalShipments = 0
 
@@ -35,7 +39,7 @@ function shipmentTotalData(shipmentsArray) {
       const { shipQuarter, shipMonth, shipWeek, weightOfParts = 0 } = shipment
 
       const updateGroup = (groupKey, key) => {
-        if (!key) return
+        if (key === null || key === undefined) return
         if (!shipmentTotals[groupKey][key]) {
           shipmentTotals[groupKey][key] = { totalShipments: 0, totalWeight: 0 }
         }
@@ -51,10 +55,22 @@ function shipmentTotalData(shipmentsArray) {
     }, 
     { byQuarter: {}, byMonth: {}, byWeek: {} }
   )
+
+  return shipmentTotals
+}
+
+function getMonthForWeek(weekNumber) {
+  const thursdayOfWeek = dayjs()
+    .year(2026)
+    .isoWeek(weekNumber)
+    .isoWeekday(4) // Thursday
+
+  return thursdayOfWeek.month()
 }
 
 export {
   totalShipments,
   addShipmentDateInfo,
-  shipmentTotalData
+  shipmentTotalData,
+  getMonthForWeek
 }

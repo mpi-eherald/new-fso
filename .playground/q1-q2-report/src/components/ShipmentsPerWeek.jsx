@@ -1,6 +1,5 @@
 import dayjs from 'dayjs'
 import weekOfYear from 'dayjs/plugin/weekOfYear'
-import { useLayoutEffect } from 'react'
 import { addShipmentDateInfo } from '../utils'
 
 dayjs.extend(weekOfYear)
