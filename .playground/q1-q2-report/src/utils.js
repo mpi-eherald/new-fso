@@ -5,7 +5,7 @@ dayjs.extend(isoWeek)
 function totalShipments(shipmentsArray, shipmentsField) { 
   let totalShipments = 0
 
-  shipmentsArray.map(shipment => totalShipments += shipment[shipmentsField])
+  shipmentsArray.map(shipment => totalShipments += shipment[shipmentsField] / 2000)
 
   return Math.round(totalShipments).toLocaleString()
 } 
@@ -44,7 +44,7 @@ function shipmentTotalData(shipmentsArray) {
           shipmentTotals[groupKey][key] = { totalShipments: 0, totalWeight: 0 }
         }
         shipmentTotals[groupKey][key].totalShipments += 1
-        shipmentTotals[groupKey][key].totalWeight += weightOfParts
+        shipmentTotals[groupKey][key].totalWeight += weightOfParts / 2000
       }
 
       updateGroup('byQuarter', shipQuarter)

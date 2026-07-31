@@ -10,7 +10,7 @@ const QuarterlyShipments = ({ quarterlyShipments, onClick }) => {
                   <strong>Quarter {Number(quarterNum)}</strong>
                 </div>
                 <div>
-                  {totals.totalShipments} shipments | {Math.round(totals.totalWeight).toLocaleString()} lbs
+                  {totals.totalShipments} shipments | {Math.round(totals.totalWeight).toLocaleString()} tons
                 </div>
               </div>
             )

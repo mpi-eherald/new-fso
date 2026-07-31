@@ -7,7 +7,7 @@ const TotalShipments = ({ shipments }) => {
         Total number of shipments: { shipments.length }
       </div>
       <div>
-        Total weight of shipments: { totalShipments(shipments, "weightOfParts") } lbs
+        Total weight of shipments: { totalShipments(shipments, "weightOfParts") } tons
       </div>
     </>
   )

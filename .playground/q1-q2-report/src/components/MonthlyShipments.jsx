@@ -17,7 +17,7 @@ const MonthlyShipments = ({ monthlyShipments, onClick, quarter }) => {
                 <strong>{MONTH_NAMES[monthNum]}</strong>
               </div>
               <div>
-                {totals.totalShipments} shipments | {Math.round(totals.totalWeight).toLocaleString()} lbs
+                {totals.totalShipments} shipments | {Math.round(totals.totalWeight).toLocaleString()} tons
               </div>
             </div>
           ))

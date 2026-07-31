@@ -12,7 +12,7 @@ const ShipmentsPerWeek = ({ shipments }) => {
       {
         sortedShipments.map(([week, data]) => (
           <li key={week} className='list-item'>
-            <strong>Week {week}:</strong> {data.shipments} shipment{data.shipments > 1 ? 's' : ''} | Total Weight: {Math.round(data.totalWeight).toLocaleString()} lbs
+            <strong>Week {week}:</strong> {data.shipments} shipment{data.shipments > 1 ? 's' : ''} | Total Weight: {Math.round(data.totalWeight).toLocaleString()} tons
           </li>
         ))
       }
