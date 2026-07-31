@@ -5,7 +5,7 @@ const router = express.Router()
 
 router.get('/', async (req, res) => {
   try {
-    const orders = await Order.find({ status: 'Open' }).sort({ dueDate: 1 })
+    const orders = await Order.find({ status: 'Open' }).sort({ orderNumber: 1 })
     res.json(orders)
   } catch (error) {
     res.status(500).json({ error: 'Failed to fetch orders from database' })
