@@ -31,14 +31,14 @@ const ShipmentTotals = ({ shipmentTotals }) => {
   if (view === 0) {
     return (
     <div className="main-container">
-      <button onClick={handleSetAll}>Reset</button>
+      <button onClick={handleSetAll} className='reset-button'>Reset</button>
       <QuarterlyShipments quarterlyShipments={ quarterlyShipments } onClick={ handleUpdateQuarter } />
     </div>
   )
   } else if (view === 1) {
     return (
       <div className="main-container">
-        <button onClick={() => setView(0)}>Return home</button>
+        <button onClick={() => setView(0)} className='reset-button'>Return home</button>
         <MonthlyShipments monthlyShipments={ monthlyShipments } onClick={ handleUpdateMonth } quarter={ quarter } />
       </div>
     )
@@ -46,8 +46,8 @@ const ShipmentTotals = ({ shipmentTotals }) => {
     return (
       <div className="main-container">
         <div>
-        <button onClick={() => setView(0)}>Return home</button>
-        <button onClick={() => setView(1)}>Return to months</button>
+        <button onClick={() => setView(0)} className='reset-button'>Return home</button>
+        <button onClick={() => setView(1)} className='reset-button'>Return to months</button>
         </div>
         <WeeklyShipments weeklyShipments={ weeklyShipments } month={ month } />
       </div>

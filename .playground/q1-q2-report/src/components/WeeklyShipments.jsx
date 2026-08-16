@@ -9,7 +9,7 @@ const WeeklyShipments = ({ weeklyShipments, month }) => {
         weeklyShipments
         .filter(([weekNum,]) => getMonthForWeek(weekNum) === Number(month))
           .map(([weekNum, totals]) => (
-            <div className="shipments-container" key={weekNum}>
+            <div className="weeks-container" key={weekNum}>
               <div>
                 <strong>Week #{weekNum}</strong>
               </div>
